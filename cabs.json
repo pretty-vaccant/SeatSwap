@@ -1,0 +1,6 @@
+[
+  {"destination": "Delhi", "slot": "Morning", "date": "2026-12-29", "driver_name": "Ramesh", "seats": 4},
+  {"destination": "Delhi", "slot": "Evening", "date": "2026-12-29", "driver_name": "Suresh", "seats": 4},
+  {"destination": "Jaipur", "slot": "Morning", "date": "2026-12-30", "driver_name": "Mahesh", "seats": 4},
+  {"destination": "Jaipur", "slot": "Evening", "date": "2026-12-30", "driver_name": "Dinesh", "seats": 6}
+]
