@@ -50,7 +50,7 @@ class Command(BaseCommand):
         slot = TimeSlot.objects.get(slot__iexact=row["slot"].strip())
         date = datetime.date.fromisoformat(row["date"].strip())
         seats = int(row["seats"])
-        driver_name = row["driver_name"].strip().lower()
+        driver_name = row["driver_name"].strip()
 
         if date < timezone.localdate():
             raise ValueError(f"date {date} is in the past")

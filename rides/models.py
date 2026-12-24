@@ -19,6 +19,8 @@ class TimeSlot(models.Model):
 
 class RideRequest(models.Model):
     name = models.CharField(max_length=200)
+    Student = models.ForeignKey('Student', on_delete=models.CASCADE)
+    Cab = models.ForeignKey('Cab',default=None, on_delete=models.CASCADE)
     destination = models.ForeignKey(Destination, on_delete=models.CASCADE)
     slot = models.ForeignKey(TimeSlot,on_delete=models.CASCADE)
     date = models.DateField(default=datetime.date.today)
@@ -72,5 +74,5 @@ class Cab(models.Model):
             models.UniqueConstraint(
                 "destination", "slot", "date", Lower("driver_name"),
                 name="unique_cab_per_driver_per_trip",
-            )
+            ),
         ]
