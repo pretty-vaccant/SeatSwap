@@ -1,0 +1,23 @@
+{% extends "rides/base.html" %}
+{% block content %}
+<div class="head"><h1>Where to next?</h1><a class="button" href="{% url 'new_request' %}">+ New request</a></div>
+{% if trips %}<input class="search" type="search" data-filter placeholder="Search destination, date or slot">{% endif %}
+<div class="grid">
+{% for trip in trips %}
+  <article class="ticket" data-item>
+    <div class="top">
+      <span class="pill">{% if trip.days == 0 %}Today{% elif trip.days == 1 %}Tomorrow{% else %}In {{ trip.days }} days{% endif %}</span>
+      <h2>{{ trip.destination }}</h2>
+      <p class="muted">{{ trip.date|date:"D, d M" }} · {{ trip.slot }}</p>
+    </div>
+    <div class="stub">
+      <p><strong>{{ trip.waiting }}</strong> waiting</p>
+      {% for cab in trip.cabs %}
+        <p class="seats">{% if cab.is_dispatched %}{{ cab.filled }}/{{ cab.seats }} filled{% else %}{{ cab.seats }} seats free{% endif %}</p>
+        <div class="blocks">{% for taken in cab.dots %}<i{% if taken %} class="on"{% endif %}></i>{% endfor %}</div>
+      {% empty %}<p class="muted">No cab yet</p>{% endfor %}
+    </div>
+  </article>
+{% empty %}<div class="empty"><p>No trips yet. Be the first to ask for a ride.</p></div>{% endfor %}
+</div>
+{% endblock %}

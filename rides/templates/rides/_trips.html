@@ -1,0 +1,6 @@
+<table>
+  <tr><th>Destination</th><th>Date</th><th>Slot</th><th>Waiting</th></tr>
+  {% for t in trips %}
+    <tr><td>{{ t.destination__name }}</td><td class="mono">{{ t.date|date:"d M" }}</td><td>{{ t.slot__slot }}</td><td class="mono">{{ t.n }}</td></tr>
+  {% empty %}<tr><td colspan="4" class="muted">None</td></tr>{% endfor %}
+</table>

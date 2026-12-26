@@ -1,3 +1,5 @@
+import re
+
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
@@ -9,6 +11,17 @@ from django.utils import timezone
 def not_past(value):
     if value < timezone.localdate():
         raise ValidationError("Date cannot be in the past.")
+
+
+# f2026XXXX@... -> 2026. Only first degree ("f") emails are handled.
+STUDENT_EMAIL = re.compile(r"^f(20\d{2})\d+@", re.IGNORECASE)
+
+
+def admission_year_from_email(email):
+    match = STUDENT_EMAIL.match(email)
+    if not match:
+        raise ValidationError("Only f20XX student emails can register as students.")
+    return int(match.group(1))
 
 
 class Destination(models.Model):
@@ -46,8 +59,13 @@ class Student(models.Model):
     admission_year = models.PositiveIntegerField(editable=False)
 
     def save(self, *args, **kwargs):
-        self.admission_year = int(self.user.email[1:5])
+        self.admission_year = admission_year_from_email(self.user.email)
         super().save(*args, **kwargs)
+
+    def clean(self):
+        # Shows a form error (e.g. in the admin) instead of a crash in save()
+        if self.user_id:
+            admission_year_from_email(self.user.email)
 
     def study_year(self):
         today = timezone.localdate()
@@ -72,6 +90,7 @@ class Cab(models.Model):
     seats = models.PositiveSmallIntegerField(validators=[MinValueValidator(1)])
     final_fare = models.DecimalField(max_digits=6, decimal_places=2, default=0)
     is_dispatched = models.BooleanField(default=False)
+    dispatched_at = models.DateTimeField(null=True, blank=True, editable=False)
 
     class Meta:
         constraints = [

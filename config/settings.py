@@ -70,6 +70,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'rides.context_processors.role',
             ],
         },
     },
@@ -147,6 +148,10 @@ LOGOUT_REDIRECT_URL = "/"
 SOCIALACCOUNT_ONLY = True
 ACCOUNT_EMAIL_VERIFICATION = 'none'
 SOCIALACCOUNT_LOGIN_ON_GET = True
+# Link Google sign-in to an existing account with the same email instead of
+# showing allauth's "choose a username" form. Safe: Google verifies the email.
+SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
 SOCIALACCOUNT_ADAPTER = "rides.adapters.BitsSocialAccountAdapter"
 
 SOCIALACCOUNT_PROVIDERS = {

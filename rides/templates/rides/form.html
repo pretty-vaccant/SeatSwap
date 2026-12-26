@@ -1,0 +1,12 @@
+{% extends "rides/base.html" %}
+{% block content %}
+<h1>{{ title }}</h1>
+<form method="post" class="stack" novalidate>
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for field in form %}
+    <div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+  {% endfor %}
+  <button>Save</button>
+</form>
+{% endblock %}

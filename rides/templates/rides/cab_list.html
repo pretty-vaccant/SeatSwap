@@ -1,0 +1,16 @@
+{% extends "rides/base.html" %}
+{% block content %}
+<h1>Cabs</h1>
+<p><a class="button" href="{% url 'cab_add' %}">Add cab</a></p>
+<input class="search" type="search" data-filter placeholder="Search cabs">
+<table>
+  <tr><th>Trip</th><th>Driver</th><th>Seats</th><th></th></tr>
+  {% for cab in cabs %}
+    <tr data-item>
+      <td>{{ cab.destination }}<br><span class="mono muted">{{ cab.date|date:"d M" }} · {{ cab.slot }}</span></td>
+      <td>{{ cab.driver_name }}</td><td class="mono">{{ cab.seats }}</td>
+      <td>{% if cab.is_dispatched %}<span class="pill">Dispatched</span>{% else %}<a href="{% url 'cab_edit' cab.pk %}">Edit</a> · <a href="{% url 'cab_delete' cab.pk %}">Delete</a>{% endif %}</td>
+    </tr>
+  {% empty %}<tr><td colspan="4" class="muted">No cabs.</td></tr>{% endfor %}
+</table>
+{% endblock %}

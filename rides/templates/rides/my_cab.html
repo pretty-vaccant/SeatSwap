@@ -1,0 +1,22 @@
+{% extends "rides/base.html" %}
+{% block content %}
+<h1>My cab</h1>
+<div class="grid">
+{% for ride in rides %}
+  <article class="ticket">
+    <div class="top">
+      <span class="pill assigned">Confirmed</span>
+      <h2>{{ ride.cab.destination }}</h2>
+      <p class="muted">{{ ride.cab.date|date:"D, d M" }} · {{ ride.cab.slot }}</p>
+      <p>Driver <b>{{ ride.cab.driver_name }}</b><br>Your share <b>₹{{ ride.cab.final_fare }}</b></p>
+    </div>
+    <div class="stub">
+      {% for mate in ride.cab.riders %}{% if mate.pk != ride.pk %}
+        {% firstof mate.student.user.get_full_name mate.student.user.email as name %}
+        <p class="person"><span class="avatar">{{ name|slice:":1"|upper }}</span><span>{{ name }}<br><a href="tel:{{ mate.student.phone }}">{{ mate.student.phone }}</a></span></p>
+      {% endif %}{% endfor %}
+    </div>
+  </article>
+{% empty %}<div class="empty"><p>No cab yet. You'll get an email when one is dispatched.</p><a class="button" href="{% url 'my_requests' %}">Check my place</a></div>{% endfor %}
+</div>
+{% endblock %}

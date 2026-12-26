@@ -1,8 +1,10 @@
+{% extends "rides/base.html" %}
+{% block content %}
 {% load socialaccount %}
-
-{% if messages %}
-    {% for message in messages %}<p style="color:red;">{{ message }}</p>{% endfor %}
-{% endif %}
-
-<h1>Sign in to CrewCab</h1>
-<a href="{% provider_login_url 'google' %}">Sign in with BITS Google</a>
+<section class="hero">
+  <div class="brand">SeatSwap</div>
+  <h1>Split the fare.<br>Share the ride.</h1>
+  <p>Cab pooling for BITS Pilani students.</p>
+  <a class="button lime" href="{% provider_login_url 'google' %}">Sign in with BITS Google</a>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "rides/base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="stats">
+  <p><strong>{{ dispatched_today }}</strong>cabs dispatched today</p>
+  <p><strong>{{ free_seats }}</strong>free seats</p>
+</div>
+<h2>Waiting per trip</h2>
+{% include "rides/_trips.html" with trips=waiting %}
+<h2>Trips with no open cab</h2>
+{% include "rides/_trips.html" with trips=uncovered %}
+{% endblock %}

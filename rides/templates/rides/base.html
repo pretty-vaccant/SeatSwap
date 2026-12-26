@@ -1,0 +1,50 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SeatSwap{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'rides/style.css' %}">
+  <script src="{% static 'rides/app.js' %}" defer></script>
+</head>
+<body class="{% if user.is_authenticated %}app{% else %}guest{% endif %}">
+  {% if user.is_authenticated %}
+  {% with page=request.resolver_match.url_name %}
+  <div class="topbar"><button data-menu aria-label="Menu">☰</button><span class="brand">SeatSwap</span></div>
+  <div class="shade" data-menu></div>
+  <aside>
+    <a class="brand" href="{% url 'home' %}">SeatSwap</a>
+    <nav>
+      {% if is_coordinator %}
+        <h4>Overview</h4>
+        <a {% if page == "dashboard" %}class="on"{% endif %} href="{% url 'dashboard' %}">Dashboard</a>
+        <h4>Operations</h4>
+        <a {% if page == "matches" %}class="on"{% endif %} href="{% url 'matches' %}">Matches</a>
+        <a {% if page == "cab_list" or page == "cab_add" or page == "cab_edit" %}class="on"{% endif %} href="{% url 'cab_list' %}">Cabs</a>
+        <h4>Setup</h4>
+        <a {% if page == "destination_list" or page == "destination_add" or page == "destination_edit" %}class="on"{% endif %} href="{% url 'destination_list' %}">Destinations</a>
+      {% else %}
+        <h4>Rides</h4>
+        <a {% if page == "trip_board" %}class="on"{% endif %} href="{% url 'trip_board' %}">Trips</a>
+        <a {% if page == "new_request" %}class="on"{% endif %} href="{% url 'new_request' %}">New request</a>
+        <a {% if page == "my_requests" or page == "edit_request" %}class="on"{% endif %} href="{% url 'my_requests' %}">My requests</a>
+        <a {% if page == "my_cab" %}class="on"{% endif %} href="{% url 'my_cab' %}">My cab</a>
+        <h4>Account</h4>
+        <a {% if page == "profile" %}class="on"{% endif %} href="{% url 'profile' %}">Profile</a>
+      {% endif %}
+    </nav>
+    <div class="me">
+      <strong>{{ user.get_full_name|default:user.email }}</strong>
+      <span>{% if is_coordinator %}Coordinator{% else %}Student{% endif %}</span>
+      <form method="post" action="{% url 'account_logout' %}">{% csrf_token %}<button>Log out</button></form>
+    </div>
+  </aside>
+  {% endwith %}
+  {% endif %}
+  <main>
+    {% for message in messages %}<p class="note {{ message.tags }}">{{ message }}<button type="button" aria-label="Dismiss">×</button></p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

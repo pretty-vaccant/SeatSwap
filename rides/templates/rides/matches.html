@@ -1,0 +1,15 @@
+{% extends "rides/base.html" %}
+{% block content %}
+<h1>Matches</h1>
+<p class="muted">Preview only. Each cab shows who would get a seat if it left now.</p>
+{% for cab, riders in matches %}
+  <section class="card">
+    <h2>{{ cab.destination }}</h2>
+    <p class="mono muted">{{ cab.date|date:"D d M" }} · {{ cab.slot }} · {{ cab.driver_name }} · {{ cab.seats }} seats</p>
+    <ol>{% for r in riders %}<li>{{ r.student.user.get_full_name|default:r.student.user.email }} <span class="muted">(year {{ r.student.study_year }})</span></li>{% endfor %}</ol>
+    {% if riders %}
+      <form data-confirm="Dispatch this cab? This cannot be undone." method="post" action="{% url 'dispatch' cab.pk %}">{% csrf_token %}<button>Dispatch</button></form>
+    {% else %}<p class="muted">Nobody waiting.</p>{% endif %}
+  </section>
+{% empty %}<p class="muted">No open cabs.</p>{% endfor %}
+{% endblock %}

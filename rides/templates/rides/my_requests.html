@@ -1,0 +1,22 @@
+{% extends "rides/base.html" %}
+{% block content %}
+<div class="head"><h1>My requests</h1><a class="button" href="{% url 'new_request' %}">+ New request</a></div>
+<div class="grid">
+{% for ride in rides %}
+  <article class="ticket">
+    <div class="top">
+      <span class="pill {{ ride.status }}">{{ ride.get_status_display }}</span>
+      <h2>{{ ride.destination }}</h2>
+      <p class="muted">{{ ride.date|date:"D, d M" }} · {{ ride.slot }}</p>
+    </div>
+    {% if ride.status == "waiting" %}
+    <div class="stub">
+      <p><strong>#{{ ride.position }}</strong> of {{ ride.total }} in the queue</p>
+      <div class="bar"><i style="width: {{ ride.progress }}%"></i></div>
+      <p><a href="{% url 'edit_request' ride.pk %}">Edit</a> · <a href="{% url 'cancel_request' ride.pk %}">Cancel</a></p>
+    </div>
+    {% endif %}
+  </article>
+{% empty %}<div class="empty"><p>You haven't asked for a ride yet.</p><a class="button" href="{% url 'new_request' %}">Request one</a></div>{% endfor %}
+</div>
+{% endblock %}
